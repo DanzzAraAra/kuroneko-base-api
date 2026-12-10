@@ -1,6 +1,6 @@
 /*
  * KuroNeko API | sylvatica.cloud
- * © Dandy
+ * © Dandy KuroNeko
  */
 import 'dotenv/config';
 import express, {
