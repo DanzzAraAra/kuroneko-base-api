@@ -11,19 +11,19 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "/api?__path=:path*"
+      "destination": "/api/index?__path=:path*"
     },
     {
       "source": "/config",
-      "destination": "/api/config"
+      "destination": "/api/index?__path=config"
     },
     {
       "source": "/stats/data",
-      "destination": "/api/stats/data"
+      "destination": "/api/index?__path=stats/data"
     },
     {
       "source": "/src/:path*",
-      "destination": "/api/src/:path*"
+      "destination": "/api/index?__path=src/:path*"
     },
     {
       "source": "/",
