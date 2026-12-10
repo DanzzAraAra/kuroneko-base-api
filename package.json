@@ -14,7 +14,7 @@
     "build:web": "npm --prefix web install --no-audit --no-fund && npm --prefix web run build",
     "dev:web": "npm --prefix web run dev",
     "check:web": "npm --prefix web run check",
-    "vercel-build": "npm run build"
+    "vercel-build": "npm run build:web"
   },
   "dependencies": {
     "@upstash/redis": "^1.38.3",
