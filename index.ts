@@ -67,7 +67,6 @@ const formatUptime = (seconds: number) => {
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(process.cwd(), 'public')));
 app.use('/src', express.static(path.join(process.cwd(), 'src')));
 app.use(rateLimit);
 loadRouter(app, config);
