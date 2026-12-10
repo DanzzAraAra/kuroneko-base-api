@@ -6,7 +6,7 @@
     "clean": "rm -rf dist",
     "prebuild": "npm run clean",
     "build": "npm run build:web && tsc && npm run build:routers && npm run copy-assets",
-    "copy-assets": "mkdir -p dist/src/endpoints dist/router && cp -r src/*.json src/*.jpg dist/src/ 2>/dev/null || true && cp -r src/endpoints/*.json dist/src/endpoints/ 2>/dev/null || true && cp -r public dist/ 2>/dev/null || true",
+    "copy-assets": "mkdir -p dist/src/endpoints dist/router && cp -r src/*.json src/*.jpg dist/src/ 2>/dev/null || true && cp -r src/endpoints/*.json dist/src/endpoints/ 2>/dev/null || true && cp -r public dist/ 2>/dev/null || true && mkdir -p public/src && cp src/*.jpg public/src/",
     "start": "node dist/index.js",
     "dev": "ts-node index.ts",
     "dev:watch": "nodemon --exec ts-node index.ts",
