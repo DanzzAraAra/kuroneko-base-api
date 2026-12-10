@@ -6,6 +6,9 @@
   "functions": {
     "api/[...path].ts": {
       "includeFiles": "{src/**,dist/router/**}"
+    },
+    "api/[category]/[endpoint].ts": {
+      "includeFiles": "{src/**,dist/router/**}"
     }
   },
   "rewrites": [
