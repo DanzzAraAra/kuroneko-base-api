@@ -54,14 +54,21 @@ export const buildConfig = (configPath: string, cwd: string) => {
 };
 
 const getRouteFile = (category: string, filename: string) => {
-    const folders = [
-        path.join(__dirname, '..', 'router', category),
-        path.join(process.cwd(), 'router', category),
-        path.join(process.cwd(), 'dist', 'router', category)
-    ];
+    const folders = process.env.VERCEL
+        ? [
+            path.join(process.cwd(), 'dist', 'router', category),
+            path.join(__dirname, '..', 'dist', 'router', category)
+        ]
+        : [
+            path.join(__dirname, '..', 'router', category),
+            path.join(process.cwd(), 'router', category),
+            path.join(process.cwd(), 'dist', 'router', category)
+        ];
+
+    const extensions = process.env.VERCEL ? ['.js'] : ['.ts', '.js'];
 
     for (const folder of folders) {
-        for (const extension of ['.ts', '.js']) {
+        for (const extension of extensions) {
             const filePath = path.join(folder, `${filename}${extension}`);
             if (fs.existsSync(filePath)) return filePath;
         }
