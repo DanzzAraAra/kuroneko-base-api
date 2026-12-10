@@ -4,11 +4,15 @@
   "buildCommand": "npm run vercel-build",
   "outputDirectory": "public",
   "functions": {
-    "api/[...path].ts": {
+    "api/index.ts": {
       "includeFiles": "{src/**,dist/router/**}"
     }
   },
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api?__path=:path*"
+    },
     {
       "source": "/config",
       "destination": "/api/config"
