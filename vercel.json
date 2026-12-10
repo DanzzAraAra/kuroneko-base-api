@@ -20,10 +20,6 @@
     {
       "source": "/stats",
       "destination": "/stats/stats.html"
-    },
-    {
-      "source": "/:path*",
-      "destination": "/api/:path*"
     }
   ]
 }
