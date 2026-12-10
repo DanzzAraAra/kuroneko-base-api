@@ -164,8 +164,10 @@ app.use((req: Request, res: Response) => {
 
 app.use(errorHandler);
 initAutoLoad(app, config, configPath);
-app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-});
+if (!process.env.VERCEL) {
+    app.listen(port, () => {
+        console.log(`Server running on port ${port}`);
+    });
+}
 
 export default app;
