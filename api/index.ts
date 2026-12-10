@@ -6,6 +6,11 @@ export default function handler(req: any, res: any) {
 
     url.searchParams.delete('__path');
 
-    req.url = `/api/${apiPath.replace(/^\/+/, '')}${url.search}`;
+    const routePath = apiPath.replace(/^\/+/, '');
+    const publicPaths = ['config', 'stats/data', 'src'];
+
+    req.url = publicPaths.some(p => routePath === p || routePath.startsWith(`${p}/`))
+        ? `/${routePath}${url.search}`
+        : `/api/${routePath}${url.search}`;
     return app(req, res);
 }
