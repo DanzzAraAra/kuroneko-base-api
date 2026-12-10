@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
 </p>
 
-[Demo Website](https://kuronekoapy.vercel.app) • [REST API](https://sylvatica.my.id) • [Bug Report](https://github.com/DanzzAraAra/kuroneko-base-api/issues)
+[Demo Website](https://kuronekoapy.vercel.app) • [REST API](https://sylvatica.cloud) • [Bug Report](https://github.com/DanzzAraAra/kuroneko-base-api/issues)
 
 </div>
 
@@ -106,6 +106,9 @@ Rate limiter dipasang secara global sehingga berlaku untuk seluruh endpoint yang
 ├── tsconfig.json
 ├── vercel.json
 │
+├── api
+│   └── index.ts            (single Vercel Function untuk seluruh request API)
+│
 ├── public                  (hasil build Astro, dibuat oleh npm run build)
 │
 ├── web
@@ -123,7 +126,7 @@ Rate limiter dipasang secara global sehingga berlaku untuk seluruh endpoint yang
 │       ├── scripts
 │       └── styles
 │
-├── router
+├── router                 (source router; otomatis di-bundle ke dist/router saat build)
 │   ├── ai
 │   │   └── kuroneko.ts
 │   │
@@ -168,7 +171,7 @@ Rate limiter dipasang secara global sehingga berlaku untuk seluruh endpoint yang
 
 KuroNeko API menggunakan **TypeScript** sebagai source code.
 
-Saat project di-build, TypeScript akan dikompilasi menjadi JavaScript dan disimpan di folder `dist/`.
+Saat project di-build, TypeScript akan dikompilasi menjadi JavaScript dan disimpan di folder `dist/`. Router pada folder `router/` juga otomatis di-bundle ke `dist/router/` agar dapat dimuat oleh autoloader, termasuk pada deployment Vercel.
 
 ```text
 Source Code
@@ -179,14 +182,16 @@ TypeScript
     ▼
 npm run build
     │
-    ▼
-dist/
-    │
-    ▼
-JavaScript
-    │
-    ▼
-Node.js
+    ├── TypeScript compile
+    ├── Build seluruh router ke dist/router/
+    ├── Copy asset/config yang dibutuhkan
+    └── Build Astro ke public/
+         │
+         ▼
+      dist/ + public/
+         │
+         ▼
+      Node.js / Vercel
 ```
 
 ### Development
@@ -628,24 +633,145 @@ pm2 restart kuroneko-api
 
 ## Vercel
 
-KuroNeko API dapat digunakan pada **Vercel**.
-
-Pastikan file berikut tersedia pada root project:
+KuroNeko API dan frontend Astro dapat di-deploy pada **Vercel**. Deployment menggunakan satu Serverless Function sebagai pintu masuk API, yaitu:
 
 ```text
+api/index.ts
+```
+
+Function tersebut meneruskan request ke Express app dari `index.ts`. Semua endpoint dinamis tetap didaftarkan oleh `src/autoload.ts` berdasarkan file JSON di `src/endpoints/`; menambahkan endpoint baru tidak mengharuskan penambahan function atau registry Vercel baru.
+
+### Vercel Files
+
+```text
+api/
+└── index.ts
+
 vercel.json
 ```
 
-### Deployment
+`vercel.json` mengatur build, file yang disertakan ke function, dan rewrite URL. Bagian penting konfigurasi yang digunakan:
 
-1. Push repository ke GitHub.
-2. Import repository ke Vercel.
-3. Deploy project.
-4. Vercel akan menggunakan konfigurasi deployment yang tersedia.
+```json
+{
+  "framework": null,
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "{src/**,dist/router/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__path=:path*"
+    },
+    {
+      "source": "/config",
+      "destination": "/api/index?__path=config"
+    },
+    {
+      "source": "/stats/data",
+      "destination": "/api/index?__path=stats/data"
+    },
+    {
+      "source": "/src/:path*",
+      "destination": "/api/index?__path=src/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/landing/landing.html"
+    },
+    {
+      "source": "/docs",
+      "destination": "/docs/docs.html"
+    },
+    {
+      "source": "/stats",
+      "destination": "/stats/stats.html"
+    }
+  ]
+}
+```
 
-> **Important:** Rate limiter berbasis memory tidak dirancang sebagai distributed rate limiter.
->
-> Pada platform serverless seperti Vercel, beberapa instance dapat memiliki memory/state yang berbeda.
+Pertahankan konfigurasi rewrite tersebut saat menyesuaikan `vercel.json`. Jika konfigurasi project memiliki aturan tambahan, gabungkan tanpa menghapus aturan yang masih digunakan.
+
+### Request Flow
+
+Request API seperti:
+
+```http
+GET /api/search/yts?q=mrbeast
+```
+
+akan melewati alur:
+
+```text
+/api/search/yts?q=mrbeast
+          │
+          ▼
+Vercel rewrite
+/api/index?__path=search/yts&q=mrbeast
+          │
+          ▼
+api/index.ts
+          │
+          ▼
+Express app (index.ts)
+          │
+          ▼
+src/autoload.ts
+          │
+          ▼
+router/search/yts.ts
+```
+
+Handler `api/index.ts` mempertahankan prefix `/api` untuk endpoint API karena konfigurasi endpoint pada `src/endpoints/*.json` menggunakan path seperti `/api/search/yts`. Sementara itu, route frontend seperti `/config`, `/stats/data`, dan asset `/src/...` diteruskan tanpa prefix `/api` agar cocok dengan route/static middleware Express yang sudah ada.
+
+### Build and Deployment
+
+Pastikan script build menghasilkan file berikut:
+
+```text
+dist/
+├── index.js
+├── src/
+└── router/
+    └── <category>/
+        └── <filename>.js
+
+public/
+├── landing/
+├── docs/
+└── stats/
+```
+
+`dist/router/` dibuat otomatis oleh script build router. Jangan menambahkan daftar router secara manual ke `vercel.json` atau `api/index.ts`.
+
+Langkah deployment:
+
+1. Pastikan `api/index.ts` dan `vercel.json` ada di root repository.
+2. Pastikan script `vercel-build` menjalankan proses build project.
+3. Push perubahan ke GitHub.
+4. Import repository ke Vercel atau tunggu deployment otomatis.
+5. Setelah deployment selesai, tes endpoint dan halaman frontend.
+
+### Endpoint Checks
+
+```bash
+curl -i https://<deployment-domain>/config
+curl -i https://<deployment-domain>/stats/data
+curl -i "https://<deployment-domain>/api/search/yts?q=mrbeast"
+```
+
+### Important Notes
+
+- `api/index.ts` adalah satu-satunya entry point Serverless Function untuk API pada konfigurasi ini.
+- Jangan membuat function dinamis lain seperti `api/[...path].ts` atau `api/[category]/[endpoint].ts` bersamaan dengan `api/index.ts`; pola file tersebut dapat menimbulkan konflik routing/function di Vercel.
+- Jika endpoint mengembalikan `Route not found` dengan header `x-powered-by: Express`, request sudah mencapai Express. Periksa path endpoint pada `src/endpoints/*.json` dan proses autoload, bukan rewrite Vercel.
+- Jika respons `NOT_FOUND` berasal dari Vercel dan tidak memiliki header `x-powered-by: Express`, periksa deployment function dan aturan rewrite.
+- Rate limiter berbasis memory tidak dirancang sebagai distributed rate limiter. Pada platform serverless seperti Vercel, beberapa instance dapat memiliki memory/state yang berbeda.
 
 ---
 
@@ -721,6 +847,11 @@ src/config.json
 
 ### Route Tidak Muncul
 
+Pada deployment Vercel, bedakan respons dari Express dan respons dari Vercel:
+
+- JSON `Route not found` dengan header `x-powered-by: Express`: request sudah sampai ke Express, periksa konfigurasi endpoint dan autoloader.
+- Halaman teks `NOT_FOUND` tanpa header `x-powered-by: Express`: periksa function `api/index.ts` dan rewrite pada `vercel.json`.
+
 Periksa:
 
 ```text
@@ -782,6 +913,6 @@ Silakan sesuaikan endpoint, konfigurasi, dan tampilan sesuai kebutuhan project.
 
 <div align="center">
 
-Created with ❤️ by **Danzz**
+Created by **Dandy**
 
 </div>
