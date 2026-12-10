@@ -1,7 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": "public",
   "functions": {
-    "index.ts": {
+    "api/[...path].ts": {
       "includeFiles": "{src/**,dist/router/**}"
     }
   },
@@ -17,6 +20,10 @@
     {
       "source": "/stats",
       "destination": "/stats/stats.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api/:path*"
     }
   ]
 }
