@@ -7,7 +7,7 @@ import dotenv from 'dotenv';
 dotenv.config({ path: path.resolve('../.env') });
 dotenv.config();
 
-const api = process.env.API_URL || 'http://localhost:3001';
+const api = process.env.API_URL || 'http://localhost:3000';
 const brandName = process.env.BRAND_NAME || 'KuroNeko';
 const creatorName = process.env.CREATOR_NAME || 'Danzz';
 
