@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/landing/Header.astro';
+import Sidebar from '@/components/landing/Sidebar.astro';
+import '@/styles/landing.css';
+
+const fonts =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap';
+---
+
+<BaseLayout title={`${import.meta.env.BRAND_NAME || 'KuroNeko'} | Dashboard`} fonts={fonts} bodyClass="antialiased">
+  <div id="app">
+    <Header />
+    <Sidebar />
+
+    <main id="main-content" class="main-content">
+      <div id="loader" class="loader" aria-hidden="true">
+        <div class="clay-shimmer loader-thumb"></div>
+        <div class="clay-shimmer loader-line-lg"></div>
+        <div class="clay-shimmer loader-line-sm"></div>
+        <div class="clay-shimmer loader-line-xs"></div>
+      </div>
+
+      <div id="content" class="content hidden">
+        <div class="sec-inline" data-enter><b>01</b><span>/ OVERVIEW</span></div>
+        <div class="thumb-wrap" data-enter>
+          <img id="dash-thumb" alt="Cover" width="440" height="248" class="thumb-img" />
+        </div>
+        <div class="hero-text" data-enter>
+          <h1 id="dash-title" class="hero-title"></h1>
+          <div class="hero-underline" id="hero-underline"></div>
+          <p id="dash-desc" class="hero-desc"></p>
+        </div>
+        <div class="footer-credit" data-enter>
+          <p>Powered by <span class="footer-accent">{import.meta.env.CREATOR_NAME || 'Danzz'}</span> &bull; 2026</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    import '@/scripts/landing';
+  </script>
+</BaseLayout>

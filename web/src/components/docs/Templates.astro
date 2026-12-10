@@ -1,0 +1,88 @@
+<template id="tpl-folder">
+  <div class="folder-wrap">
+    <button type="button" class="folder-btn" data-ref="toggle" aria-expanded="false">
+      <div class="folder-icon" data-motion="tilt"><i class="fa-solid fa-folder" aria-hidden="true"></i></div>
+      <span class="folder-title" data-ref="title"></span>
+      <span class="folder-count" data-ref="count"></span>
+      <i class="fa-solid fa-chevron-down folder-arrow" data-ref="arrow" aria-hidden="true"></i>
+    </button>
+    <div class="folder-files hidden" data-ref="files"></div>
+  </div>
+</template>
+
+<template id="tpl-file">
+  <button type="button" class="file-item">
+    <span class="mini-badge" data-ref="badge"></span>
+    <span class="file-name" data-ref="name"></span>
+  </button>
+</template>
+
+<template id="tpl-param">
+  <div>
+    <label class="param-label" data-ref="label">
+      <span data-ref="name"></span>
+      <span class="param-required hidden" data-ref="required">*</span>
+    </label>
+    <input type="text" class="clay-input" autocomplete="off" data-ref="input" />
+  </div>
+</template>
+
+<template id="tpl-endpoint">
+  <div class="ep-card frame tone-orange">
+    <span class="sec-tag" aria-hidden="true"><b>03</b><i>/ ENDPOINT</i></span>
+    <span class="sec-ghost" aria-hidden="true">API</span>
+
+    <div class="p-5">
+      <div class="ep-cat">
+        <i class="fa-solid fa-folder text-[10px]" aria-hidden="true"></i>
+        <span data-ref="cat"></span>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <span class="method-badge" data-ref="method"></span>
+        <div class="flex flex-col min-w-0 gap-1">
+          <code class="ep-url" data-ref="url"></code>
+          <span class="ep-name" data-ref="name"></span>
+        </div>
+      </div>
+
+      <p class="ep-desc hidden" data-ref="desc"></p>
+    </div>
+
+    <div class="param-grid hidden" data-ref="params"></div>
+
+    <div class="ep-actions">
+      <button type="button" class="clay-btn flex-1 h-11 text-[12px] tracking-wide" data-ref="exec" data-motion="nudge-right">
+        <i class="fa-solid fa-play text-xs" aria-hidden="true"></i>
+        <span data-ref="exec-label">EXECUTE</span>
+      </button>
+      <button type="button" class="clay-icon-btn" title="Copy URL" aria-label="Copy URL" data-ref="copy" data-motion="pop">
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="hidden mx-5 mb-5 rounded-2xl overflow-hidden clay-console-screen" data-ref="result">
+      <div class="flex justify-between items-center px-4 py-2.5 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="status-dot status-waiting" data-ref="dot"></span>
+          <span class="text-slate-400 font-bold font-mono text-[10px]" data-ref="status">WAITING</span>
+        </div>
+        <span class="text-slate-500 font-mono text-[10px]" data-ref="time">--ms</span>
+      </div>
+
+      <div class="flex justify-end gap-4 px-4 pt-2">
+        <a class="hidden text-emerald-400 text-sm" aria-label="Download" data-ref="download" data-motion="bounce">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="text-sky-400 text-sm" aria-label="Copy response" data-ref="copy-response" data-motion="pop">
+          <i class="fa-regular fa-clone" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="text-rose-400 text-sm" aria-label="Reset" data-ref="reset" data-motion="spin90">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="font-mono text-[11px] overflow-auto whitespace-pre-wrap break-all max-h-[360px] p-4 text-slate-300 leading-relaxed" data-ref="output" data-lenis-prevent></div>
+    </div>
+  </div>
+</template>

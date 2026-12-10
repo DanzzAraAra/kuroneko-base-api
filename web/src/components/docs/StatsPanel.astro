@@ -1,0 +1,30 @@
+---
+import FaIcon from '../FaIcon.astro';
+import SectionTag from '../SectionTag.astro';
+
+const tiles = [
+  { icon: 'clock', family: 'regular', iconClass: 'text-[#8DB7F0]', label: 'WAKTU (WIB)', id: 'server-time', value: '--:--:--', mono: true, accent: false },
+  { icon: 'calendar', family: 'regular', iconClass: 'text-[#8DB7F0]', label: 'TANGGAL', id: 'server-date', value: '--/--/----', mono: true, accent: false },
+  { icon: 'battery-half', family: 'solid', iconClass: 'text-[#B8A9EC]', label: 'BATERAI', id: 'stat-battery', value: '--%', mono: true, accent: true },
+  { icon: 'mobile-screen', family: 'solid', iconClass: 'text-[#B8A9EC]', label: 'DEVICE', id: 'stat-device', value: 'Unknown', mono: false, accent: true }
+] as const;
+---
+
+<div class="clay-card stats-card frame tone-green p-4 sm:p-5 reveal">
+  <SectionTag index="01" label="SERVER" ghost="LIVE" />
+  <div class="stat-grid">
+    {
+      tiles.map((tile) => (
+        <div class="stat-tile">
+          <span class="stat-label">
+            <FaIcon name={tile.icon} family={tile.family} class={tile.iconClass} />
+            {tile.label}
+          </span>
+          <span id={tile.id} class:list={['stat-value', { accent: tile.accent, 'font-mono': tile.mono }]}>
+            {tile.value}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>

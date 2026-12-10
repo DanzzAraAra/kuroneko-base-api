@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/docs/Header.astro';
+import Sidebar from '@/components/docs/Sidebar.astro';
+import Terminal from '@/components/docs/Terminal.astro';
+import StatsPanel from '@/components/docs/StatsPanel.astro';
+import Intro from '@/components/docs/Intro.astro';
+import Toast from '@/components/docs/Toast.astro';
+import Templates from '@/components/docs/Templates.astro';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import '@/styles/clay.css';
+import '@/styles/docs.css';
+
+const fonts =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap';
+---
+
+<BaseLayout title={`${import.meta.env.BRAND_NAME || 'KuroNeko'} | Documents`} fonts={fonts} bodyClass="min-h-screen flex flex-col relative">
+  <Header />
+  <div class="app-shell">
+    <Sidebar />
+
+    <main class="main-area">
+      <div class="content-stack">
+        <div class="top-row">
+          <Terminal />
+          <StatsPanel />
+        </div>
+
+        <section id="content-col" class="content-col">
+          <Intro />
+          <div id="endpoint-view" class="hidden flex-col gap-4"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <Toast />
+  <Templates />
+
+  <script>
+    import '@/scripts/docs/main';
+  </script>
+</BaseLayout>

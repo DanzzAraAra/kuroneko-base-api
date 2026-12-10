@@ -1,0 +1,31 @@
+---
+import 'lenis/dist/lenis.css';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  fonts: string;
+  bodyClass?: string;
+}
+
+const { title, fonts, bodyClass = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link id="favicon" rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={fonts} rel="stylesheet" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

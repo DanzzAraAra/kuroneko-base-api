@@ -1,0 +1,79 @@
+---
+import SectionTag from '../SectionTag.astro';
+import { languages, responseExamples, statusCodes } from '@/lib/docs-data';
+---
+
+<div id="intro-view" class="clay-card frame tone-purple p-5 sm:p-7 reveal">
+  <SectionTag index="02" label="INTRODUCTION" ghost="START" />
+
+  <div class="sec-head mb-6">
+    <h2 class="sec-title">Introduction</h2>
+    <p class="sec-sub">Quick guide to using <span data-intro="name">{import.meta.env.BRAND_NAME || 'KuroNeko'} API</span></p>
+  </div>
+
+  <div class="intro-stats">
+    <div class="intro-stat"><b data-intro="total">-</b><span>Endpoint</span></div>
+    <div class="intro-stat"><b data-intro="categories">-</b><span>Kategori</span></div>
+    <div class="intro-stat"><b data-intro="version">-</b><span>Versi</span></div>
+  </div>
+
+  <p class="intro-text">
+    Welcome to the <span data-intro="name">{import.meta.env.BRAND_NAME || 'KuroNeko'} API</span> documentation. Browse endpoints grouped by category from the menu,
+    then select one to view its details and try it out directly from here.
+  </p>
+
+  <h3 class="sec-h3">Example Usage</h3>
+
+  <div class="lang-tabs" role="tablist" data-lenis-prevent>
+    {
+      languages.map((lang, index) => (
+        <button type="button" role="tab" class:list={['lang-tab', { active: index === 0 }]} data-lang={lang.id} aria-selected={index === 0 ? "true" : "false"}>
+          {lang.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="intro-code" id="example-code" data-lenis-prevent></div>
+
+  <h3 class="sec-h3">Response Format</h3>
+
+  <div class="resp-examples">
+    {
+      responseExamples.map((example) => (
+        <div class="resp-card">
+          <div class="resp-head">
+            <span class={`resp-badge ${example.badge}`}>{example.status}</span>
+            <span class="resp-label">{example.label}</span>
+          </div>
+          <div class="resp-code" data-lenis-prevent>{example.body}</div>
+        </div>
+      ))
+    }
+  </div>
+
+  <h3 class="sec-h3 mt-7">Status Codes</h3>
+
+  <div class="table-wrap" data-lenis-prevent>
+    <table class="status-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Status</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          statusCodes.map((status) => (
+            <tr>
+              <td><span class={`status-code ${status.cls}`}>{status.code}</span></td>
+              <td>{status.label}</td>
+              <td>{status.desc}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

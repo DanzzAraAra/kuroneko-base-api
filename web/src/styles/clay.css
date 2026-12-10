@@ -1,0 +1,13 @@
+.clay-icon-btn{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 3px 0 0 rgba(120,100,200,.1),0 8px 16px rgba(90,70,170,.06);transition:transform .12s ease-out,box-shadow .12s ease-out,border-color .12s ease-out;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clay-icon-btn:hover{transform:translateY(1px);border-color:#CFC5F2;box-shadow:0 2px 0 0 rgba(120,100,200,.1),0 5px 10px rgba(90,70,170,.05)}
+.clay-icon-btn:active{transform:translateY(3px);box-shadow:0 0 0 0 rgba(120,100,200,.1),0 2px 4px rgba(90,70,170,.04)}
+.clay-icon-btn i,.clay-icon-btn svg{pointer-events:none}
+
+.clay-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(90,70,170,.06)}
+
+.clay-shimmer{background:linear-gradient(100deg,#EEEAFB 25%,#FAF9FF 45%,#EEEAFB 65%);background-size:200% 100%;animation:clayShine 1.3s linear infinite;border-radius:12px}
+@keyframes clayShine{to{background-position:-200% 0}}
+
+@media (prefers-reduced-motion:reduce){
+    .clay-shimmer{animation:none}
+}

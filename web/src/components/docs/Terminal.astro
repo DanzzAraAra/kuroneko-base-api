@@ -1,0 +1,20 @@
+<div class="clay-console reveal">
+  <div class="clay-console-screen term-screen">
+    <div class="px-4 py-3 flex items-center gap-2 border-b border-white/10">
+      <div class="flex gap-2" aria-hidden="true">
+        <div class="w-3 h-3 rounded-full" style="background:#FB7185"></div>
+        <div class="w-3 h-3 rounded-full" style="background:#FCD34D"></div>
+        <div class="w-3 h-3 rounded-full" style="background:#34D399"></div>
+      </div>
+      <span class="flex-1 text-center text-[10px] font-bold tracking-widest text-slate-400">root@{(import.meta.env.BRAND_NAME || 'kuroneko').toLowerCase()} ~</span>
+    </div>
+
+    <div id="term-logs" class="font-mono p-4 text-[11px] overflow-y-auto flex-1 space-y-1.5 leading-relaxed" role="log" data-lenis-prevent></div>
+
+    <div id="term-input-line" class="hidden px-4 pb-3 pt-2 border-t border-white/10 font-mono">
+      <span class="text-emerald-400 font-bold mr-2">➜</span>
+      <span class="text-sky-400 font-bold mr-2">~</span>
+      <span class="inline-block w-2 h-4 bg-slate-400 align-middle blink-cursor"></span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+---
+import FaIcon from '../FaIcon.astro';
+import SectionTag from '../SectionTag.astro';
+
+interface Props {
+  icon: string;
+  motion: string;
+  color: string;
+  shadow: string;
+  title: string;
+  valueId: string;
+  index: string;
+  ghost: string;
+  tone: 'purple' | 'green' | 'orange' | 'pink' | 'blue';
+  value?: string;
+  skeleton?: string;
+}
+
+const { icon, motion, color, shadow, title, valueId, index, ghost, tone, value, skeleton } = Astro.props;
+---
+
+<div class:list={['clay-stat-card', 'frame', `tone-${tone}`, 'reveal']}>
+  <SectionTag index={index} label={title} ghost={ghost} />
+  <div class="flex items-center gap-4 mb-4">
+    <div class="clay-stat-icon" style={`--c:${color};--s:${shadow}`} data-motion={motion}>
+      <FaIcon name={icon} />
+    </div>
+    <div>
+      <h3 class="stat-title">{title}</h3>
+      <p id={valueId} class="stat-main">
+        {skeleton ? <span class={`inline-block h-5 ${skeleton} clay-shimmer align-middle`}></span> : value}
+      </p>
+    </div>
+  </div>
+  <slot />
+</div>

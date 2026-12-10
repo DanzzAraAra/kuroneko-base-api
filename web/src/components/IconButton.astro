@@ -1,0 +1,38 @@
+---
+import FaIcon from './FaIcon.astro';
+
+interface Props {
+  icon: string;
+  family?: 'solid' | 'regular' | 'brands';
+  motion: string;
+  label: string;
+  href?: string;
+  external?: boolean;
+  id?: string;
+  class?: string;
+  iconClass?: string;
+}
+
+const { icon, family = 'solid', motion, label, href, external = false, id, class: className, iconClass = 'text-sm' } = Astro.props;
+const classes = ['clay-icon-btn', className];
+---
+
+{
+  href ? (
+    <a
+      id={id}
+      href={href}
+      class:list={classes}
+      aria-label={label}
+      data-motion={motion}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener' : undefined}
+    >
+      <FaIcon name={icon} family={family} class={iconClass} />
+    </a>
+  ) : (
+    <button id={id} type="button" class:list={classes} aria-label={label} data-motion={motion}>
+      <FaIcon name={icon} family={family} class={iconClass} />
+    </button>
+  )
+}

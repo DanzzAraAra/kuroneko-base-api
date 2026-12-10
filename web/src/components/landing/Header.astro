@@ -1,0 +1,27 @@
+---
+import SvgIcon from '../SvgIcon.astro';
+---
+
+<header id="site-header" class="site-header">
+  <div class="header-inner">
+    <button id="menu-toggle" type="button" class="icon-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar" data-motion="draw">
+      <SvgIcon name="menu" />
+    </button>
+    <div class="header-brand">
+      <img id="header-logo" alt="" width="34" height="34" class="header-logo hidden" />
+      <span id="header-name" class="header-name">{import.meta.env.BRAND_NAME || 'KuroNeko'}</span>
+    </div>
+    <div class="header-actions">
+      <a id="btn-channel" href="#" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp Channel" data-motion="tilt">
+        <SvgIcon name="channel" />
+      </a>
+      <a id="btn-source" href="#" target="_blank" rel="noopener" class="icon-btn" aria-label="Source Code" data-motion="pop">
+        <SvgIcon name="source" />
+      </a>
+      <button id="share-btn" type="button" class="icon-btn" aria-label="Bagikan" data-motion="lift">
+        <SvgIcon name="share" id="share-icon" />
+        <SvgIcon name="check" id="share-done" hidden />
+      </button>
+    </div>
+  </div>
+</header>

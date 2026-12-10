@@ -1,0 +1,12 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  ghost: string;
+}
+
+const { index, label, ghost } = Astro.props;
+---
+
+<span class="sec-tag" aria-hidden="true"><b>{index}</b><i>/ {label}</i></span>
+<span class="sec-ghost" aria-hidden="true">{ghost}</span>

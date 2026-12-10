@@ -1,0 +1,11 @@
+---
+interface Props {
+  name: string;
+  family?: 'solid' | 'regular' | 'brands';
+  class?: string;
+}
+
+const { name, family = 'solid', class: className } = Astro.props;
+---
+
+<i class:list={[`fa-${family}`, `fa-${name}`, className]} aria-hidden="true"></i>

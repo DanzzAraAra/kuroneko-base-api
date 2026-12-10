@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import IconButton from '@/components/IconButton.astro';
+import FaIcon from '@/components/FaIcon.astro';
+import SectionTag from '@/components/SectionTag.astro';
+import StatCard from '@/components/stats/StatCard.astro';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import '@/styles/clay.css';
+import '@/styles/stats.css';
+
+const fonts =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap';
+---
+
+<BaseLayout title={`${import.meta.env.BRAND_NAME || 'KuroNeko'} | Server Monitor`} fonts={fonts} bodyClass="min-h-screen flex flex-col relative">
+  <nav class="sticky top-0 z-[60] w-full px-3 pt-3">
+    <div class="nav-pill max-w-7xl mx-auto px-3 h-16 flex items-center gap-4 justify-between">
+      <div class="flex items-center gap-3 shrink-0">
+        <IconButton href="/" icon="arrow-left" motion="nudge-left" label="Kembali ke Beranda" />
+        <h1 class="nav-heading">System Status</h1>
+      </div>
+      <a href="/docs" class="clay-link">DOCS</a>
+    </div>
+  </nav>
+
+  <main class="flex-grow max-w-7xl mx-auto w-full px-5 py-8 grid gap-7 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <StatCard icon="clock" motion="spin" color="#7FD0B0" shadow="#0F766E" title="Uptime" valueId="uptime" skeleton="w-24" index="01" ghost="UP" tone="green">
+        <div class="uptime-bar"><div data-uptime-bar></div></div>
+      </StatCard>
+
+      <StatCard icon="server" motion="pop" color="#8DB7F0" shadow="#3B6FCB" title="Platform" valueId="platform" skeleton="w-28" index="02" ghost="HOST" tone="blue">
+        <div class="flex gap-2 text-[10px] font-bold">
+          <span id="arch" class="pill blue">--</span>
+          <span id="node-ver" class="pill purple">--</span>
+        </div>
+      </StatCard>
+
+      <StatCard icon="microchip" motion="pulse" color="#E4A9F0" shadow="#A44BC0" title="CPU Load" valueId="cpu-load" value="0%" index="03" ghost="CPU" tone="pink">
+        <p id="cpu-model" class="cpu-model">Detecting...</p>
+      </StatCard>
+    </div>
+
+    <div class="clay-stat-card frame tone-purple reveal">
+      <SectionTag index="04" label="MEMORY" ghost="RAM" />
+      <h2 class="card-heading">
+        <FaIcon name="memory" /> MEMORY USAGE
+      </h2>
+      <div class="mem-meta">
+        <span>USED: <b id="mem-used">0 GB</b></span>
+        <span>TOTAL: <b id="mem-total">0 GB</b></span>
+      </div>
+      <div class="mem-track mb-3" role="progressbar" aria-label="Penggunaan memori" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ram-track">
+        <div id="ram-bar" class="mem-fill flex items-center justify-end pr-3">
+          <span id="ram-percent" class="text-[10px] font-black text-white">0%</span>
+        </div>
+      </div>
+      <p class="mem-free">FREE: <span id="mem-free">0 GB</span></p>
+    </div>
+  </main>
+
+  <script>
+    import '@/scripts/stats';
+  </script>
+</BaseLayout>

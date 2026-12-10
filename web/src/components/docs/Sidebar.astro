@@ -1,0 +1,35 @@
+---
+import IconButton from '../IconButton.astro';
+import FaIcon from '../FaIcon.astro';
+---
+
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-brand">
+      <img id="sidebar-logo" alt="" width="36" height="36" class="sidebar-logo hidden" />
+      <span id="sidebar-name" class="sidebar-name">{import.meta.env.BRAND_NAME || 'KuroNeko'}</span>
+    </div>
+    <IconButton id="sidebar-close" icon="xmark" motion="spin90" label="Tutup menu" class="mobile-only" />
+  </div>
+
+  <div class="relative mb-4">
+    <label for="search-input" class="sr-only">Cari endpoint</label>
+    <input type="text" id="search-input" placeholder="Cari endpoint..." class="clay-input search-field h-11" autocomplete="off" />
+    <FaIcon name="magnifying-glass" class="search-icon" />
+  </div>
+
+  <div id="sidebar-tree" class="sidebar-tree" data-lenis-prevent></div>
+
+  <div id="no-results" class="hidden flex-col items-center justify-center py-8 text-center">
+    <FaIcon name="magnifying-glass" class="text-2xl mb-2 text-[#CFC5F2]" />
+    <p class="font-bold text-sm" style="color:var(--ink)">Endpoint tidak ditemukan</p>
+  </div>
+
+  <div class="sidebar-foot">
+    <p class="sidebar-credit">
+      Powered by <span>{import.meta.env.CREATOR_NAME || 'Danzz'}</span> &bull; 2026
+    </p>
+  </div>
+</aside>

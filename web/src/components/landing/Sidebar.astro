@@ -1,0 +1,44 @@
+---
+import SvgIcon from '../SvgIcon.astro';
+
+const links = [
+  { href: '/docs', title: 'Docs', caption: 'API Reference', icon: 'docs', motion: 'tilt' },
+  { href: '/stats', title: 'Stats', caption: 'Usage & Metrics', icon: 'stats', motion: 'draw' }
+] as const;
+---
+
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<aside id="sidebar" class="sidebar" aria-hidden="true">
+  <div class="sidebar-head">
+    <div class="header-brand">
+      <img id="sidebar-logo" alt="" width="34" height="34" class="header-logo hidden" />
+      <span id="sidebar-name" class="header-name">{import.meta.env.BRAND_NAME || 'KuroNeko'}</span>
+    </div>
+    <button id="sidebar-close" type="button" class="icon-btn" aria-label="Tutup menu" data-motion="spin90">
+      <SvgIcon name="close" />
+    </button>
+  </div>
+
+  <nav class="sidebar-nav" data-lenis-prevent>
+    {
+      links.map((link) => (
+        <a href={link.href} class="nav-item">
+          <span class="nav-icon" data-motion={link.motion}>
+            <SvgIcon name={link.icon} />
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">{link.title}</span>
+            <span class="nav-caption">{link.caption}</span>
+          </span>
+          <span class="nav-chevron" data-motion="nudge-right">
+            <SvgIcon name="chevron" strokeWidth={2} />
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="sidebar-divider"></div>
+  <p class="sidebar-footer">Powered by <span class="sidebar-footer-accent">{import.meta.env.CREATOR_NAME || 'Danzz'}</span> &bull; 2026</p>
+</aside>

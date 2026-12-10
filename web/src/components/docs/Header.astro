@@ -1,0 +1,30 @@
+---
+import IconButton from '../IconButton.astro';
+---
+
+<header id="site-header" class="site-header">
+  <div class="header-inner">
+    <IconButton id="menu-toggle" icon="bars" motion="pop" label="Buka menu" class="mobile-only" />
+
+    <div class="brand">
+      <div class="min-w-0">
+        <h1 id="nav-title" class="brand-title">{import.meta.env.BRAND_NAME || 'KuroNeko'}</h1>
+        <span class="brand-sub">API PLATFORM</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <IconButton href="/" icon="house" motion="bounce" label="Kembali ke Beranda" />
+      <IconButton
+        id="source-link"
+        href="https://github.com/DanzzAraAra"
+        external
+        icon="github"
+        family="brands"
+        motion="spin"
+        label="Source Code"
+        iconClass="text-lg"
+      />
+    </div>
+  </div>
+</header>
