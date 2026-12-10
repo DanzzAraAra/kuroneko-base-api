@@ -6,6 +6,6 @@ export default function handler(req: any, res: any) {
 
     url.searchParams.delete('__path');
 
-    req.url = `/${apiPath}${url.search}`;
+    req.url = `/api/${apiPath.replace(/^\/+/, '')}${url.search}`;
     return app(req, res);
 }
