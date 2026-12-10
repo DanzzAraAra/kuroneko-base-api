@@ -2,7 +2,21 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "index.ts": {
-      "includeFiles": "{src/**,dist/router/**,public/**}"
+      "includeFiles": "{src/**,dist/router/**}"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/landing/landing.html"
+    },
+    {
+      "source": "/docs",
+      "destination": "/docs/docs.html"
+    },
+    {
+      "source": "/stats",
+      "destination": "/stats/stats.html"
+    }
+  ]
 }
