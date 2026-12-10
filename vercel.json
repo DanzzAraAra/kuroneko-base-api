@@ -10,6 +10,18 @@
   },
   "rewrites": [
     {
+      "source": "/config",
+      "destination": "/api/config"
+    },
+    {
+      "source": "/stats/data",
+      "destination": "/api/stats/data"
+    },
+    {
+      "source": "/src/:path*",
+      "destination": "/api/src/:path*"
+    },
+    {
       "source": "/",
       "destination": "/landing/landing.html"
     },
